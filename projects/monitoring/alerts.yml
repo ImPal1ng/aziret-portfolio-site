@@ -1,0 +1,10 @@
+groups:
+  - name: availability
+    rules:
+      - alert: DemoHttpUnavailable
+        expr: probe_success{job="blackbox-http",instance="http://demo:80/"} == 0
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Demo HTTP target is unavailable"
