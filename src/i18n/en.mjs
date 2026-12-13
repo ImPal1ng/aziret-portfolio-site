@@ -27,7 +27,7 @@ export default {
     ["Aknet","Network Maintenance and Monitoring Engineer","1 year","Monitored availability, analyzed network events, diagnosed Cisco Catalyst equipment, and maintained OLT infrastructure. Helped troubleshoot outages and restore connectivity."],
     ["SkyNet","Technical Support Specialist","1 year","Handled subscriber requests, diagnosed connectivity issues, and performed initial equipment checks."]
   ]},
-  contact:{title:"Let’s talk about work",text:"Contact me on Telegram about roles and projects.",type:"Telegram message",handle:"Username"},
+  contact:{title:"Let’s talk about work",text:"Get in touch about roles and projects.",type:"Telegram message",handle:"Username",email:"Email",phone:"Phone"},
   footer:{signature:"Network engineering · Bishkek"},
   brand:{
     title:"The AZIRET mark",intro:"A and Z share strokes and five nodes. Ocean blue moves into turquoise from left to right.",

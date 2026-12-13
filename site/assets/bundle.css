@@ -203,3 +203,4 @@ h2{font-size:clamp(2rem,4.3vw,4.35rem)}
 .splash img{width:46px}
 .splash button{position:static;min-height:44px}
 .case-head>a,.brand-intro>a{display:inline-flex;align-items:center;min-height:44px;justify-self:start}
+@media(max-width:570px){.contact-direct{grid-column:1/-1}}
