@@ -1,0 +1,36 @@
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const site=path.join(root,"site");
+const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".ico":"image/x-icon",".png":"image/png",".txt":"text/plain; charset=utf-8",".xml":"application/xml"};
+const headerContent=fs.readFileSync(path.join(site,"_headers"),"utf8");
+const headers=Object.fromEntries(headerContent.split("\n").slice(1).filter(line=>line.includes(": ")).map(line=>{
+  const i=line.indexOf(": ");return [line.slice(0,i).trim(),line.slice(i+2).trim()];
+}));
+const server=http.createServer((req,res)=>{
+  try{
+    const url=new URL(req.url,"http://127.0.0.1");
+    if(process.env.AZIRET_RASTER==="1"&&url.pathname==="/__raster"){
+      const {searchParams:opts}=url;
+      const key=opts.get("kind")==="og"?"og":"icon";
+      const size=key==="og"?[1200,630]:[16,32,48,180].includes(Number(opts.get("size")))?Array(2).fill(Number(opts.get("size"))):[32,32];
+      const img=key==="og"?"/__og.svg":"/assets/logo/app-icon-dark.svg";
+      res.writeHead(200,{"Content-Type":types[".html"]});
+      return res.end('<!doctype html><body style="margin:0"><img style="display:block" width="'+size[0]+'" height="'+size[1]+'" src="'+img+'" alt=""></body>');
+    }
+    if(process.env.AZIRET_RASTER==="1"&&url.pathname==="/__og.svg"){
+      res.writeHead(200,{"Content-Type":types[".svg"]});
+      return res.end(fs.readFileSync(path.join(root,"scripts/og-source.svg")));
+    }
+    const requested=path.resolve(site,"."+decodeURIComponent(url.pathname));
+    const found=requested.startsWith(site+path.sep)||requested===site
+      ?[requested,path.join(requested,"index.html"),requested+".html"].find(candidate=>fs.existsSync(candidate)&&fs.statSync(candidate).isFile()):null;
+    const result=found || path.join(site,"404.html");
+    res.writeHead(found?200:404,{...headers,"Content-Type":types[path.extname(result)]||"application/octet-stream"});
+    res.end(fs.readFileSync(result));
+  }catch{res.writeHead(400).end()}
+});
+server.listen(Number(process.env.PORT||8117),"127.0.0.1",()=>console.log(server.address().port));

@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light;
+  --ink: #172b3a;
+  --muted: #415c6c;
+  --ocean: #167dad;
+  --teal: #20bfa9;
+  --link: #086284;
+  --frost: #f2f5f7;
+  --white: #fff;
+  --line: #c8dce4;
+  --surface: #e9f4f7;
+  --accent: linear-gradient(120deg, var(--ocean), var(--teal));
+  --max: 1240px;
+  --radius: 18px;
+  --font: "Segoe UI", Arial, sans-serif;
+  --mono: "Cascadia Code", Consolas, monospace;
+}

@@ -1,0 +1,47 @@
+export default {
+  locale: "en",
+  ui: {
+    footerNav:"Footer navigation",
+    nav:["About","Expertise","Projects","Experience","Contact"],menu:"Menu",close:"Close",language:"Site language",
+    skip:"Skip to content",view:"View",copy:"Copy",copied:"Copied",copyError:"Copy the address manually",drag:"Drag",
+    skipSplash:"Skip intro",projects:"Back to projects",details:"View case study",home:"Home",all:"All projects",
+    next:"Next project",prev:"Previous project",task:"The task",architecture:"Architecture",implementation:"Implementation",
+    role:"My role",results:"Results and limitations",gallery:"Project materials",brand:"Brand",visual:"Conceptual network diagram",
+    rotateLeft:"Rotate left",rotateRight:"Rotate right",zoomIn:"Zoom in",zoomOut:"Zoom out",reset:"Reset view",
+    notFound:"Page not found",openTelegram:"Open Telegram",brandPreview:"Logo test sheet",
+    previewTitle:"Logos on light and dark backgrounds",expand:"Open image",status:"Status",
+    noScript:"JavaScript is required for interactive rotation and copying."
+  },
+  seo:{home:"Aziret Zheenbayev — Network Engineer",description:"Aziret Zheenbayev’s engineering portfolio. Network operations, diagnostics, and five practical projects."},
+  hero:{role:"Network & Telecommunications Engineer",first:"Aziret",last:"Zheenbayev",summary:"Network operations, diagnostics, and monitoring. A portfolio of practical labs and personal projects.",location:"Bishkek, Kyrgyzstan",note:"Drag to rotate the network",action:"View projects",about:"About me",figure:"Interactive network node model"},
+  about:{label:"About",statement:"I trace where connectivity breaks and how to restore it.",story:"At SkyNet, I diagnosed subscriber issues and escalated complex cases. At Aknet, I moved into network monitoring and equipment maintenance. I’m now building skills in network engineering, systems administration, and automation.",extra:"Systems administration · Megadesign College, Moscow"},
+  expertise:{title:"Technical expertise",intro:"ISP work, personal projects, and hands-on lab work.",items:[
+    ["Networks and diagnostics","Cisco Catalyst, VLANs, MAC and ARP. Port checks, log analysis, and diagnosis of connectivity loss."],
+    ["Access networks","OLT and ONU/ONT, subscriber line checks, and optical signal diagnostics."],
+    ["Systems and virtualization","Windows, Linux fundamentals, SSH, GNS3, VMware, and QEMU. Currently learning VyOS."],
+    ["Automation","Python, HTTP APIs, Git, SQL, and SQLite for diagnostic tools and personal projects."]
+  ]},
+  approach:{title:"Engineering approach",items:["Start with the observable symptom.","Trace traffic one segment at a time.","Change one variable at a time.","Record the result and what was tested."]},
+  projects:{title:"Engineering projects",intro:"Five cases spanning networks, diagnostics, and development, with the evidence behind each one."},
+  experience:{title:"Experience",items:[
+    ["Aknet","Network Maintenance and Monitoring Engineer","1 year","Monitored availability, analyzed network events, diagnosed Cisco Catalyst equipment, and maintained OLT infrastructure. Helped troubleshoot outages and restore connectivity."],
+    ["SkyNet","Technical Support Specialist","1 year","Handled subscriber requests, diagnosed connectivity issues, and performed initial equipment checks."]
+  ]},
+  contact:{title:"Let’s talk about work",text:"Contact me on Telegram about roles and projects.",type:"Telegram message",handle:"Username"},
+  footer:{signature:"Network engineering · Bishkek"},
+  brand:{
+    title:"The AZIRET mark",intro:"A and Z share strokes and five nodes. Ocean blue moves into turquoise from left to right.",
+    variants:"Logo variants",palette:"Palette",rules:"Usage",
+    variantsList:["Primary mark","AZIRET lockup","Compact mark","Dark monochrome","Light monochrome","Graphite app icon","White app icon","Animated mark","Favicon"],
+    colors:["Ocean","Turquoise","Graphite","Light surface","White"],
+    notes:["Use the full lockup in the header at widths of at least 140 px.","At 16–32 px, use the favicon or compact mark. Use the standalone monochrome mark from 32 px.","Keep clear space of at least one node diameter. Use light monochrome on graphite.","Preserve proportions and gradient direction. Avoid extra outlines, glow, and busy backgrounds."]
+  },
+  cases:[
+    {id:"cisco",name:"Cisco Network Design",short:"Two enterprise labs covering client segments, perimeter design, and a DMZ.",status:"Two lab designs",imageAlt:"Cisco routing area topology",tag:["Packet Tracer","VLAN","OSPF","DMZ"],task:"Model client and server zones in an enterprise network and show the connections between them.",arch:"In the first lab, groups of clients lead to routers. The source labels VLANs, OSPF areas 11–13, and EIGRP segments. The second illustrates external branches, firewall, DMZ, core, offices, and servers.",steps:["Placed routers, switches, clients, and server nodes.","Connected device groups and annotated areas, zones, and addressing.","Prepared overview drawings with addresses and access details removed."],role:"I created both of the labs in Cisco Packet Tracer.",result:"The architecture was checked against the images. The .pkt and .pka files were unavailable, so DHCP, Syslog, routing operation, and failover were not verified.",gallery:["Perimeter, DMZ, and internal network"]},
+    {id:"gns3",name:"Virtual Network Lab",short:"Two GNS3 topologies with VPCS and a separate QEMU node.",status:"Lab in setup",imageAlt:"GNS3 VM, VPCS, and QEMU architecture diagram",tag:["GNS3","VMware","VPCS","QEMU"],task:"Prepare a virtual environment for connectivity tests and VyOS practice.",arch:"Both topologies use GNS3 VM. The basic topology includes two switches, a Cloud node, and five VPCS nodes. An unconnected QEMU node is present in the extended topology.",steps:["Prepared the VMware and GNS3 VM environment.","Saved the basic topology and added a QEMU node to the second.","Checked node and connection counts and reviewed the startup log."],role:"I prepared the GNS3 projects and the environment for QEMU experiments.",result:"The files contain eight and nine nodes with seven links each. GNS3 logged that VMware vmrun could not be found. VyOS startup and traffic flow were not verified.",flow:["GNS3","GNS3 VM","VPCS / Ethernet","QEMU · separate node"]},
+    {id:"umt",name:"UMT Messenger",short:"Local messaging with a persistent queue, encryption, and delivery ACKs.",status:"25 tests passed",imageAlt:"UMT WinForms interface with test profiles",tag:["Python","SQLite","WinForms","AES-GCM"],task:"Persist a message before sending it and confirm receipt at the destination.",arch:"Python clients store Outbox and Inbox in SQLite. An HTTP Relay carries DATA and ACK. The WinForms interface runs a Python worker. DATA uses AES-GCM and a digital signature. The tested HTTP ACK uses a shared key.",steps:["Store DATA in the Outbox before sending.","Verify and persist the received envelope, then return ACK.","Keep one Inbox entry when DATA is replayed."],role:"This is my personal project. I worked on message architecture, the local application, and delivery scenarios.",result:"25 tests passed. Recovery after Relay downtime and a two-window WinForms exchange were also checked. Physical Android ↔ Windows Bluetooth delivery is unverified.",flow:["Outbox","HTTP Relay","Inbox","ACK returns to sender"]},
+    {id:"monitoring",name:"Infrastructure Monitoring",short:"Prometheus, Grafana, and an HTTP service failure scenario.",status:"Configured, run pending",imageAlt:"Metrics and HTTP probe paths through Prometheus and Grafana",tag:["Prometheus","Grafana","Compose"],task:"Track CPU, memory, disk usage, and demo web service availability.",arch:"Node Exporter exposes Linux metrics. Blackbox Exporter probes nginx. Prometheus scrapes both sources, and Grafana queries its provisioned data source.",steps:["Prepared Compose services, exporters, and Prometheus rules.","Added a Grafana dashboard with four panels.","Prepared a service shutdown and recovery test."],role:"The lab was prepared for my portfolio. A practical run on a Linux host remains pending.",result:"Configuration and outage test are available. Containers did not run in the available environment, so the alert and dashboard output remain unverified.",flow:["Node Exporter","Blackbox Exporter","Prometheus","Grafana"]},
+    {id:"network-diagnostics",name:"Python Network Diagnostics",short:"A CLI for network checks and JSON/CSV reports.",status:"11 tests passed",imageAlt:"Diagnostic CLI and reporting architecture diagram",tag:["Python","TCP","DNS","HTTP","CSV"],task:"Check explicitly provided network targets and collect the results in one report.",arch:"The CLI gives each target its own deadline-bound worker process. Checks use the system ping command and Python’s standard library. The reporting module writes CSV and JSON.",steps:["Added ICMP, TCP, DNS, and HTTP(S) with timeouts.","Recorded timing, outcome, and error information.","Tested local HTTP 200 and 404 responses and report output."],role:"The tool was prepared for my lab practice and to demonstrate a repeatable diagnostic workflow.",result:"11 tests passed. Local TCP, DNS, and HTTP checks worked. Public DNS and TCP/443 worked, while HTTPS met a 407 proxy response. ICMP was limited by access to the IP driver.",flow:["CLI targets","Connectivity checks","Timing and outcome","CSV / JSON"]}
+  ],
+};
+

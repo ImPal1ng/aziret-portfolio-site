@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://aziret-portfolio-site.pages.dev/sitemap.xml
