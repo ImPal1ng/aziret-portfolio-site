@@ -1,0 +1,47 @@
+[
+  {
+    "check": "ping",
+    "target": "127.0.0.1",
+    "ok": false,
+    "elapsed_ms": 162.32,
+    "detail": {},
+    "error": "No ICMP echo reply"
+  },
+  {
+    "check": "tcp",
+    "target": "example.com:443",
+    "ok": false,
+    "elapsed_ms": 7.25,
+    "detail": {},
+    "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+    "check": "dns",
+    "target": "localhost",
+    "ok": true,
+    "elapsed_ms": 6.48,
+    "detail": {
+      "addresses": [
+        "127.0.0.1",
+        "::1"
+      ]
+    },
+    "error": null
+  },
+  {
+    "check": "dns",
+    "target": "example.com",
+    "ok": false,
+    "elapsed_ms": 7.55,
+    "detail": {},
+    "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+    "check": "http",
+    "target": "https://example.com",
+    "ok": false,
+    "elapsed_ms": 20.97,
+    "detail": {},
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  }
+]

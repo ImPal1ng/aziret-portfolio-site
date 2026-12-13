@@ -1,0 +1,4 @@
+check,target,ok,elapsed_ms,detail,error
+tcp,example.com:443,True,118.72,"{""address"": ""104.20.23.154"", ""port"": 443}",
+dns,example.com,True,7.85,"{""addresses"": [""104.20.23.154"", ""172.66.147.243""]}",
+http,https://example.com,False,298.67,{},<urlopen error Tunnel connection failed: 407 Proxy Authentication Required>

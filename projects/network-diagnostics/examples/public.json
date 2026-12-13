@@ -1,0 +1,34 @@
+[
+  {
+    "check": "tcp",
+    "target": "example.com:443",
+    "ok": true,
+    "elapsed_ms": 118.72,
+    "detail": {
+      "address": "104.20.23.154",
+      "port": 443
+    },
+    "error": null
+  },
+  {
+    "check": "dns",
+    "target": "example.com",
+    "ok": true,
+    "elapsed_ms": 7.85,
+    "detail": {
+      "addresses": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ]
+    },
+    "error": null
+  },
+  {
+    "check": "http",
+    "target": "https://example.com",
+    "ok": false,
+    "elapsed_ms": 298.67,
+    "detail": {},
+    "error": "<urlopen error Tunnel connection failed: 407 Proxy Authentication Required>"
+  }
+]

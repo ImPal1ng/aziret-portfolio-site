@@ -1,0 +1,46 @@
+[
+  {
+    "check": "tcp",
+    "target": "127.0.0.1:52512",
+    "ok": true,
+    "elapsed_ms": 3.63,
+    "detail": {
+      "address": "127.0.0.1",
+      "port": 52512
+    },
+    "error": null
+  },
+  {
+    "check": "dns",
+    "target": "localhost",
+    "ok": true,
+    "elapsed_ms": 5.75,
+    "detail": {
+      "addresses": [
+        "127.0.0.1",
+        "::1"
+      ]
+    },
+    "error": null
+  },
+  {
+    "check": "http",
+    "target": "http://127.0.0.1:52512/",
+    "ok": true,
+    "elapsed_ms": 14.51,
+    "detail": {
+      "status": 200
+    },
+    "error": null
+  },
+  {
+    "check": "http",
+    "target": "http://127.0.0.1:52512/missing",
+    "ok": false,
+    "elapsed_ms": 15.25,
+    "detail": {
+      "status": 404
+    },
+    "error": "HTTP 404"
+  }
+]

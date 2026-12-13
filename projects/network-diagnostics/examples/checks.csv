@@ -1,0 +1,6 @@
+check,target,ok,elapsed_ms,detail,error
+ping,127.0.0.1,False,162.32,{},No ICMP echo reply
+tcp,example.com:443,False,7.25,{},[Errno 11001] getaddrinfo failed
+dns,localhost,True,6.48,"{""addresses"": [""127.0.0.1"", ""::1""]}",
+dns,example.com,False,7.55,{},[Errno 11001] getaddrinfo failed
+http,https://example.com,False,20.97,{},<urlopen error [Errno 11001] getaddrinfo failed>

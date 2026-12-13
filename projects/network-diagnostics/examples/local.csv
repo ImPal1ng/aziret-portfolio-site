@@ -1,0 +1,5 @@
+check,target,ok,elapsed_ms,detail,error
+tcp,127.0.0.1:52512,True,3.63,"{""address"": ""127.0.0.1"", ""port"": 52512}",
+dns,localhost,True,5.75,"{""addresses"": [""127.0.0.1"", ""::1""]}",
+http,http://127.0.0.1:52512/,True,14.51,"{""status"": 200}",
+http,http://127.0.0.1:52512/missing,False,15.25,"{""status"": 404}",HTTP 404
