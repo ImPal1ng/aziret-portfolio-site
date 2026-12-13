@@ -1,4 +1,4 @@
-import * as T from "./vendor/three.module.min.js";
+import * as T from "./vendor/three-0.179.1/three.module.min.js";
 import {globeVector,hubs,networkLinks,land,landDots} from "./network-data.mjs";
 
 const vector=(a,b,r)=>new T.Vector3(...globeVector(a,b,r));
@@ -136,4 +136,5 @@ export function mountNetwork(root,{signal,motion}){
     renderer.dispose();
   },{once:true});
 }
+
 

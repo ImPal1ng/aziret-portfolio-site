@@ -2,3 +2,8 @@
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'sha256-v+O/LREksC1ObCh9hrlNViBLx4+EbvTN9IFL4tdRLEo='; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/js/vendor/three-0.179.1/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

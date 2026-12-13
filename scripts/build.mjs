@@ -105,8 +105,20 @@ write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 write("robots.txt","User-agent: *\nAllow: /\nSitemap: "+config.origin+"/sitemap.xml\n");
 const animation=fs.readFileSync(path.join(site,"assets/logo/logo-animated.svg"),"utf8").match(/<style>([\s\S]*?)<\/style>/)[1];
 const styleHash=createHash("sha256").update(animation).digest("base64");
-write("_headers", "/*\n  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'sha256-"+styleHash+"'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n");
+write("_headers", [
+  "/*",
+  "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'sha256-"+styleHash+"'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  "  X-Content-Type-Options: nosniff",
+  "  Referrer-Policy: strict-origin-when-cross-origin",
+  "  Cache-Control: public, max-age=0, must-revalidate",
+  "",
+  "/assets/js/vendor/three-0.179.1/*",
+  "  ! Cache-Control",
+  "  Cache-Control: public, max-age=31536000, immutable",
+  "",
+].join("\n"));
 console.log("Built",urls.length,"indexable routes plus 404 and logo preview");
+
 
 
 

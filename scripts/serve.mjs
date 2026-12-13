@@ -6,10 +6,25 @@ import {fileURLToPath} from "node:url";
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const site=path.join(root,"site");
 const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".ico":"image/x-icon",".png":"image/png",".txt":"text/plain; charset=utf-8",".xml":"application/xml"};
-const headerContent=fs.readFileSync(path.join(site,"_headers"),"utf8");
-const headers=Object.fromEntries(headerContent.split("\n").slice(1).filter(line=>line.includes(": ")).map(line=>{
-  const i=line.indexOf(": ");return [line.slice(0,i).trim(),line.slice(i+2).trim()];
-}));
+const headerRules=fs.readFileSync(path.join(site,"_headers"),"utf8").trim().split(/\r?\n\r?\n/).map(block=>{
+  const [pattern,...directives]=block.split(/\r?\n/);
+  return {pattern,directives:directives.map(line=>line.trim())};
+});
+
+function responseHeaders(pathname){
+  const result={};
+  for(const {pattern,directives} of headerRules){
+    const matches=pattern.endsWith("*")?pathname.startsWith(pattern.slice(0,-1)):pathname===pattern;
+    if(!matches)continue;
+    for(const directive of directives){
+      if(directive.startsWith("! ")){delete result[directive.slice(2)];continue;}
+      const i=directive.indexOf(": ");
+      if(i>=0)result[directive.slice(0,i)]=directive.slice(i+2);
+    }
+  }
+  return result;
+}
+
 const server=http.createServer((req,res)=>{
   try{
     const url=new URL(req.url,"http://127.0.0.1");
@@ -29,8 +44,9 @@ const server=http.createServer((req,res)=>{
     const found=requested.startsWith(site+path.sep)||requested===site
       ?[requested,path.join(requested,"index.html"),requested+".html"].find(candidate=>fs.existsSync(candidate)&&fs.statSync(candidate).isFile()):null;
     const result=found || path.join(site,"404.html");
-    res.writeHead(found?200:404,{...headers,"Content-Type":types[path.extname(result)]||"application/octet-stream"});
+    res.writeHead(found?200:404,{...responseHeaders(url.pathname),"Content-Type":types[path.extname(result)]||"application/octet-stream"});
     res.end(fs.readFileSync(result));
   }catch{res.writeHead(400).end()}
 });
 server.listen(Number(process.env.PORT||8117),"127.0.0.1",()=>console.log(server.address().port));
+
