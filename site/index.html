@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1019">
+<meta name="description" content="Азирет Жээнбаев — инженер сетевых и телекоммуникационных систем в Бишкеке. Опыт Aknet и SkyNet, проекты Cisco, GNS3 и Radio Storage.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Азирет Жээнбаев — инженер сетевых систем">
+<meta property="og:description" content="Сетевая эксплуатация, диагностика и практические проекты. Бишкек, Кыргызстан.">
+<title>Азирет Жээнбаев — инженер сетевых систем</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top" aria-label="Азирет Жээнбаев, главная"><span class="monogram">АЖ</span><span>Азирет Жээнбаев</span></a>
+    <nav aria-label="Основная навигация"><a href="#about">Обо мне</a><a href="#skills">Навыки</a><a href="#projects">Проекты</a><a href="#experience">Опыт</a></nav>
+    <a class="top-contact" href="#contact">Контакты <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="location"><span></span> Бишкек, Кыргызстан</p>
+        <h1 id="hero-title">Азирет<br>Жээнбаев<span>.</span></h1>
+        <p class="role">Инженер сетевых и<br class="desktop-break"> телекоммуникационных систем</p>
+        <p class="hero-copy">Занимаюсь мониторингом и обслуживанием сетей, диагностирую проблемы с подключением. За плечами два года работы у интернет-провайдеров.</p>
+        <div class="actions"><a class="button primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a><a class="button secondary" href="#contact">Связаться <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="topology">
+        <figcaption><span><i></i> Учебная топология</span><span class="mono">L2 / IP</span></figcaption>
+        <div class="map" aria-hidden="true">
+          <canvas id="links"></canvas>
+          <div class="node router"><span class="icon">↔</span><span>Маршрутизатор</span></div>
+          <div class="node switch"><span class="icon">⠿</span><span>Cisco Catalyst</span></div>
+          <div class="node client"><span class="icon">▣</span><span>Клиент</span></div>
+          <div class="node syslog"><span class="icon">▤</span><span>Syslog</span></div>
+        </div>
+        <div class="map-footer mono"><span><i></i> Ethernet</span><span>Cisco Packet Tracer</span></div>
+        <p class="sr-only">Маршрутизатор соединён с коммутатором. К коммутатору подключены клиент и Syslog-сервер. На схеме показан учебный пример.</p>
+      </figure>
+    </div>
+    <div class="wrap hero-bottom"><span>Мониторинг <b>·</b> Диагностика <b>·</b> Сетевая эксплуатация</span><a href="#about" aria-label="Перейти к разделу обо мне">↓</a></div>
+  </section>
+
+  <section id="about" class="wrap section about">
+    <div><h2>Обо мне</h2><p class="lead">Моя практическая база — работа с сетями интернет-провайдеров. В Aknet обслуживал оборудование и абонентские подключения, в SkyNet работал с техническими обращениями абонентов.</p><p>Развиваюсь в сетевой инженерии, системном администрировании и автоматизации. Практикуюсь в лабораториях и пишу базовые скрипты на Python.</p></div>
+    <aside class="profile"><h3>Образование</h3><p>Колледж «Мегадизайн», Москва<br><span>Системное администрирование</span></p><h3>Языки</h3><p class="languages"><span>Кыргызский <b>C2</b></span><span>Русский <b>B2</b></span><span>Английский <b>A2</b></span></p></aside>
+  </section>
+
+  <section id="skills" class="wrap section">
+    <h2>Технические навыки</h2>
+    <div class="grid skills">
+      <article><small>Практика и основы</small><h3>Сетевые технологии</h3><p>TCP/IP, OSI, Ethernet, VLAN, ARP, DHCP, DNS, NAT, ICMP, VPN, L2TP/IPsec.</p></article>
+      <article><small>Работа с оборудованием</small><h3>Cisco и диагностика L2</h3><p>Catalyst 2950, 3550 и 3750, Port Security, Sticky MAC, Syslog. Базовая настройка MikroTik.</p></article>
+      <article><small>Работа с оборудованием</small><h3>Сети доступа</h3><p>OLT, ONU/ONT, диагностика оптического сигнала, Wi-Fi и настройка точек доступа.</p></article>
+      <article><small>Основы и практика</small><h3>Windows и Linux</h3><p>Windows 10/11, PowerShell, основы Linux, работа с терминалом и SSH.</p></article>
+      <article><small>Лабораторная практика</small><h3>Виртуализация</h3><p>VMware Workstation Pro, GNS3 и QEMU. Изучаю VyOS.</p></article>
+      <article><small>Личные проекты</small><h3>Автоматизация и разработка</h3><p>Базовые скрипты на Python, HTTP API, Git, GitHub, основы SQL и PostgreSQL, Node.js и Express.</p></article>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap section"><h2>Практические проекты</h2><div class="grid projects"><article class="project case-card"><img src="media/lab-1-topology.png" width="1200" height="790" loading="lazy" alt="Обзорная схема многосегментной лаборатории Cisco"><span class="status">Две топологии · конфигурации не проверены</span><h3>Cisco Packet Tracer</h3><p>Многосегментная сеть и отдельная лаборатория с периметром, DMZ и внутренними службами.</p><ul class="tags"><li>Cisco Packet Tracer</li><li>VLAN</li><li>IP</li><li>OSPF</li><li>EIGRP</li><li>DMZ</li></ul><a href="projects/cisco.html">Открыть проект <span aria-hidden="true">↗</span></a></article>
+<article class="project case-card"><div class="card-diagram" aria-hidden="true"><span>GNS3</span><b>·</b><span>GNS3 VM</span></div><span class="status">Топологии сохранены · запуск ВМ не подтверждён</span><h3>Виртуальная лаборатория GNS3</h3><p>Две сохранённые топологии с VPCS, коммутаторами и дополнительным QEMU-узлом.</p><ul class="tags"><li>GNS3 2.2.63</li><li>VMware</li><li>QEMU</li><li>VPCS</li></ul><a href="projects/gns3.html">Открыть проект <span aria-hidden="true">↗</span></a></article>
+<article class="project case-card"><div class="card-diagram" aria-hidden="true"><span>Отправитель и Outbox</span><b>·</b><span>HTTP Relay</span></div><span class="status">Локальный прототип · 25 тестов прошли</span><h3>UMT — Universal Messenger</h3><p>Локальный мессенджер с SQLite, HTTP Relay и повторной доставкой после отказа.</p><ul class="tags"><li>Python</li><li>SQLite</li><li>HTTP Relay</li><li>C# WinForms</li><li>AES-GCM</li><li>Kotlin</li></ul><a href="projects/umt.html">Открыть проект <span aria-hidden="true">↗</span></a></article>
+<article class="project case-card"><div class="card-diagram" aria-hidden="true"><span>Linux → Node Exporter</span><b>·</b><span>HTTP → Blackbox Exporter</span></div><span class="status">Конфигурации готовы · запуск не проверен</span><h3>Prometheus + Grafana</h3><p>Compose-стенд с метриками Linux, HTTP-пробой и сценарием остановки тестового сервиса.</p><ul class="tags"><li>Docker Compose</li><li>Prometheus</li><li>Grafana</li><li>Node Exporter</li><li>Blackbox Exporter</li></ul><a href="projects/monitoring.html">Открыть проект <span aria-hidden="true">↗</span></a></article>
+<article class="project case-card"><div class="card-diagram" aria-hidden="true"><span>Явные цели CLI</span><b>·</b><span>Одна проверка на цель</span></div><span class="status">Реализовано · 11 автотестов</span><h3>Python Network Diagnostics</h3><p>CLI для ICMP, TCP, DNS и HTTP/HTTPS с тайм-аутами и отчётами CSV/JSON.</p><ul class="tags"><li>Python</li><li>ICMP</li><li>TCP</li><li>DNS</li><li>HTTP/HTTPS</li><li>CSV / JSON</li></ul><a href="projects/network-diagnostics.html">Открыть проект <span aria-hidden="true">↗</span></a></article></div></section>
+
+  <section id="experience" class="wrap section">
+    <h2>Опыт работы</h2>
+    <div class="jobs">
+      <article><div><h3>Aknet</h3><p>Инженер технического обслуживания и мониторинга сети</p><span class="status">1 год</span></div><ul><li>Следил за доступностью оборудования, анализировал журналы и сетевые события, выяснял причины потери связи.</li><li>Диагностировал порты Cisco Catalyst, работал с VLAN, MAC-адресами и ARP.</li><li>Обслуживал OLT и абонентские подключения, участвовал в устранении аварий и восстановлении связи.</li></ul></article>
+      <article><div><h3>SkyNet</h3><p>Специалист технической поддержки</p><span class="status">1 год</span></div><ul><li>Обрабатывал обращения абонентов и диагностировал проблемы с интернет-соединением.</li><li>Проводил первичную проверку подключения и оборудования, передавал сложные случаи профильным специалистам.</li></ul></article>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap section">
+    <div class="contact"><div><h2>На связи</h2><p>По вопросам работы и проектов пишите мне в Telegram.</p></div><a class="button primary" href="https://t.me/Lans200ms">Telegram · @Lans200ms <span aria-hidden="true">↗</span></a></div>
+  </section>
+</main>
+<footer class="wrap footer"><span>Азирет Жээнбаев · Бишкек</span><a href="#top">Наверх ↑</a></footer>
+</body>
+</html>
