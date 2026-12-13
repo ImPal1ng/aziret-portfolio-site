@@ -43,10 +43,17 @@ const server=http.createServer((req,res)=>{
     const requested=path.resolve(site,"."+decodeURIComponent(url.pathname));
     const found=requested.startsWith(site+path.sep)||requested===site
       ?[requested,path.join(requested,"index.html"),requested+".html"].find(candidate=>fs.existsSync(candidate)&&fs.statSync(candidate).isFile()):null;
-    const result=found || path.join(site,"404.html");
+    if(found&&url.pathname.endsWith(".html")&&!url.pathname.endsWith("/404.html")){
+      const clean=url.pathname.endsWith("/index.html")?url.pathname.slice(0,-10):url.pathname.slice(0,-5);
+      res.writeHead(308,{Location:clean+url.search});
+      return res.end();
+    }
+    const language404=url.pathname.startsWith("/en/")?"en/404.html":"404.html";
+    const result=found || path.join(site,language404);
     res.writeHead(found?200:404,{...responseHeaders(url.pathname),"Content-Type":types[path.extname(result)]||"application/octet-stream"});
     res.end(fs.readFileSync(result));
   }catch{res.writeHead(400).end()}
 });
 server.listen(Number(process.env.PORT||8117),"127.0.0.1",()=>console.log(server.address().port));
+
 

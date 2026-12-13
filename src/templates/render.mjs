@@ -1,7 +1,7 @@
 import config from "../config/site.mjs";
 import {media,palette,variants} from "../config/content.mjs";
 export const esc = v => String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-export const href = (locale, route="") => (locale==="en"?"/en/":"/")+route;
+export const href = (locale, route="") => (locale==="en"?"/en/":"/")+route.replace(/\.html$/,"");
 const picture=(file,alt,w,h,extra="")=>'<img src="'+esc(file)+'" alt="'+esc(alt)+'" width="'+w+'" height="'+h+'" '+extra+'>';
 const tags=items=>'<ul class="tags">'+items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
 const diagramSrc=(d,c)=>c.image?.endsWith(".svg")?c.image.replace(".svg","-"+d.locale+".svg"):c.image;
@@ -64,6 +64,7 @@ export function render(d,route="",type="home",index=0){
   const body=type==="home"?home(d):type==="case"?casePage(d,c,index):type==="error"?'<section class="case wrap"><h1>'+esc(d.ui.notFound)+'</h1><a class="btn" href="'+href(d.locale)+'">'+esc(d.ui.home)+'</a></section>':brand(d,type==="preview");
   return '<!doctype html><html lang="'+d.locale+'" data-page-type="'+type+'"><head>'+head+'</head><body><div id="layout">'+header(d,route)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(d)+'</div></body></html>\n';
 }
+
 
 
 
